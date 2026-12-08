@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark app-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/products">
+      <span class="brand-dot"></span>E-Commerce
+    </a>
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/products" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/products/add" routerLinkActive="active">Add product</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/about" routerLinkActive="active">About</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container pb-5">
+
+  <router-outlet />
+</main>

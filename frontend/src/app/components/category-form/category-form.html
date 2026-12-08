@@ -1,0 +1,32 @@
+<div class="mt-4">
+  <h2 class="page-title mb-3">{{ categoryId ? 'Edit Category #' + categoryId : 'Add New Category' }}</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (!loaded()) {
+    <p class="text-muted">Loading category...</p>
+  }
+
+  <form [hidden]="!loaded()" [formGroup]="categoryForm" (ngSubmit)="onSubmit()" class="card card-soft p-4">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" type="text" formControlName="name" class="form-control" placeholder="e.g., Storage">
+      @if (categoryForm.controls.name.invalid && categoryForm.controls.name.touched) {
+        <small class="text-danger">Category name is required.</small>
+      }
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea id="description" formControlName="description" class="form-control" rows="2"></textarea>
+    </div>
+    <div>
+      <button type="submit" class="btn" [class]="categoryId ? 'btn btn-warning' : 'btn btn-success'"
+              [disabled]="categoryForm.invalid">
+        {{ categoryId ? 'Update Category' : 'Create Category' }}
+      </button>
+      <a routerLink="/categories" class="btn btn-secondary ms-2">Cancel</a>
+    </div>
+  </form>
+</div>

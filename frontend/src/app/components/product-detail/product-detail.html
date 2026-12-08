@@ -1,0 +1,24 @@
+<div class="mt-4">
+  <a routerLink="/products" class="btn btn-link px-0 mb-2">&larr; Back to products</a>
+
+  @if (notFound()) {
+    <div class="alert alert-warning">Product #{{ id() }} does not exist.</div>
+  } @else if (product(); as p) {
+    <div class="card card-soft" style="max-width: 36rem">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h2 class="card-title page-title mb-0">{{ p.name }}</h2>
+          <span class="badge text-bg-dark">#{{ p.id }}</span>
+        </div>
+        @if (p.category) {
+          <span class="badge text-bg-light border mb-3">{{ p.category }}</span>
+        }
+        <p class="display-6 fw-semibold mb-3">{{ p.price | currency:'USD' }}</p>
+        <p class="card-text text-body-secondary">{{ p.description || 'No description.' }}</p>
+        <a [routerLink]="['/products/edit', p.id]" class="btn btn-warning">Edit</a>
+      </div>
+    </div>
+  } @else {
+    <p class="text-muted">Loading product...</p>
+  }
+</div>

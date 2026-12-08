@@ -1,0 +1,9 @@
+<div class="mt-4">
+  <h2 class="page-title mb-3">Add New Product</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  <app-product-form submitLabel="Create Product" submitClass="btn btn-success" (saved)="onSave($event)" />
+</div>

@@ -1,0 +1,16 @@
+<div class="mt-4">
+  <h2 class="page-title mb-3">Edit Product #{{ productId }}</h2>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (!loaded()) {
+    <p class="text-muted">Loading product...</p>
+  }
+
+  <div [hidden]="!loaded()">
+    <app-product-form [product]="product()" submitLabel="Update Product" submitClass="btn btn-warning"
+                      (saved)="onSave($event)" />
+  </div>
+</div>

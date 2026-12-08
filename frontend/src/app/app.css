@@ -1,0 +1,13 @@
+.app-navbar {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.brand-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--bs-warning);
+  vertical-align: middle;
+}
